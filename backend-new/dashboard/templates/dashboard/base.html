@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IoT Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"/>
+      <link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet/dist/leaflet.css"
+/>
+    <style>
+      body{
+        background-color: #FFFFF0;
+        font-family: "Gill Sans", sans-serif;
+        margin-left: 8%;
+        margin-right: 8%;
+        font-weight: lighter;
+      }
+      .ul-yellow {
+        color: #FFEF65;
+      }
+      #map {
+        height: 80vh; /* Adjust as needed */
+        width: 100%;   /* Full width of the container */
+        margin: auto;
+        border: 1px solid #ccc;
+      }
+      .ul-yellow-bg {
+        background-color: #FFEF65;
+      }
+      /* Styling for the scrollable content area */
+      .scrollable-tabs {
+        display: flex;
+        overflow-x: auto;
+        width: 100%;
+        white-space: nowrap;
+        padding: 10px 0;
+        scroll-snap-type: x mandatory;  /* Enable snapping */
+        scroll-behavior: smooth;        /* Smooth scrolling */
+    }
+    
+    /* Each content section (tab) */
+    .tabcontent {
+        flex-shrink: 0;
+        width: 300px;  /* Fixed width for each section */
+        height: 100%;
+        margin-right: 10px;  /* Spacing between sections */
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        overflow-y: auto;
+        scroll-snap-align: start;  /* Snap to the start of each section */
+    }
+    
+    /* Styling for headers */
+    .tabcontent h3, .tabcontent h4 {
+        margin-top: 0;
+    }
+    
+    /* Optional styling for 3D Model container */
+    #3dModelContainer {
+        background-color: #e0e0e0;
+        text-align: center;
+        line-height: 100px;
+    }
+    .navbar-logo {
+      height: 40px; /* Adjust height as needed */
+      width: auto;  /* Maintains aspect ratio */
+      max-width: 100%; /* Prevents the image from overflowing */
+    }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="ps-2 navbar-brand" href="{% url 'dashboard-landing_page' %}">
+          <span class="text-white font-weight-bold font-italic ">SKEÅ*</span><span class="ul-yellow  font-weight-bold font-italic">ALERT</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mr-auto">
+            {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a class="nav-link text-white building-name-title" href=""><i class="fa-solid fa-wrench"></i> Preferences</a>
+            </li>
+            {% endif %}
+          </ul>
+
+          <ul class="navbar-nav ml-auto">
+            {% if user.is_authenticated %}
+            <li class="nav-item dropdown ml-auto">
+              <a
+                class="nav-link dropdown-toggle text-white"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                {{user.username}}
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
+              </div>
+            </li>
+            {% else %}
+            <li class="nav-item">
+              <a class="nav-link text-white" href="{% url 'login' %}">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="{% url 'signup' %}">Sign Up</a>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </nav>
+      <br>
+      {% block content %} {% endblock content %}
+
+      <!-- Loading Three.js from CDN -->
+      <!-- Load Three.js from CDN -->
+      <script type="importmap">
+          {
+            "imports": {
+              "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+              "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+            }
+          }
+        </script>
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+      <script src="https://threejs.org/examples/js/loaders/GLTFLoader.js"></script>
+      <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+      <script
+        src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+        crossorigin="anonymous">
+      </script>
+      <script
+        src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+        crossorigin="anonymous"
+      ></script>
+      <script
+        src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"
+        integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI"
+        crossorigin="anonymous"
+      ></script>
+      <script src="https://kit.fontawesome.com/4cb3842330.js" crossorigin="anonymous"></script>
+      <script type="module" src={% static 'js/script.js' %}></script>
+      <hr />
+    </div>
+  </body>
+</html>
