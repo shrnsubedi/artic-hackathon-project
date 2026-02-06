@@ -1,9 +1,9 @@
-# Project Alt+F4: Arctic Challenge Operator Information Tool
+# Project: Arctic Challenge Operator Information Tool
 
 ![Arctic Challenge](https://img.shields.io/badge/Arctic-Challenge-blue)
 
 ## Overview
-Project Alt+F4 was developed for the **Arctic Challenge Hackathon** to address the "Operator Information Challenge." Its mission is to reduce excessive energy usage in society and simplify tracking across large communities.
+This project was developed for the **Arctic Challenge Hackathon** to address the "Operator Information Challenge." Its mission is to reduce excessive energy usage in society and simplify tracking across large communities.
 
 Operators often struggle to identify anomalies in real-time due to scattered data. This tool integrates environmental, operational, and energy usage data to **visualize patterns, predict anomalies, and provide actionable recommendations**.
 
