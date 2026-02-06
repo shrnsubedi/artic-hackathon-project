@@ -30,7 +30,7 @@ Operators often struggle to identify anomalies in real-time due to scattered dat
 
 ## Tech Stack
 
-- **Frontend:** HTML, CSS, Bootstrap  
+- **Frontend:** HTML, CSS, Bootstrap, Javascript  
 - **Mapping:** Leaflet, OpenStreetMap  
 - **Backend:** Python (Django)  
 - **Database:** Managed via Django admin for building and sensor data  
