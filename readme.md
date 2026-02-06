@@ -1,4 +1,4 @@
-# Project: Arctic Challenge Operator Information Tool
+# Project: Energy & Infrastructure Monitoring Dashboard
 
 ![Arctic Challenge](https://img.shields.io/badge/Arctic-Challenge-blue)
 
